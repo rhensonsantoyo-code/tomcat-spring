@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cars List</title>
+    <style>
+        table, th, td {
+            border: 1px solid #666;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+<h1>Cars</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Year</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.make}">Make</td>
+        <td th:text="${car.model}">Model</td>
+        <td th:text="${car.year}">Year</td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a th:href="@{/cars}">Show all</a> |
+    <a th:href="@{/cars(count=2)}">Show 2</a> |
+    <a th:href="@{/cars(count=3)}">Show 3</a> |
+    <a th:href="@{/cars(count=5)}">Show 5</a>
+</p>
+</body>
+</html>
