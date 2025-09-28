@@ -12,6 +12,7 @@ import java.util.List;
 
 @Controller
 public class CarController {
+
     @Autowired
     private CarService carService;
 
@@ -20,7 +21,12 @@ public class CarController {
             @RequestParam(name = "count", required = false, defaultValue = "-1") int count,
             Model model) {
 
-        List<Car> cars = (count < 0) ? carService.getAllCars() : carService.getCars(count);
+        List<Car> cars;
+        if (count < 0) {
+            cars = carService.getAllCars();
+        } else {
+            cars = carService.getCars(count);
+        }
         model.addAttribute("cars", cars);
         return "cars";
     }

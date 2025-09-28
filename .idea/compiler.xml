@@ -9,11 +9,15 @@
         <module name="spring-mvc" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="spring-mvc (1)" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_STRING" value="/" />
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="spring-mvc" options="" />
+      <module name="spring-mvc (1)" options="" />
     </option>
   </component>
 </project>

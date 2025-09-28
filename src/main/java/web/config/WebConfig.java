@@ -12,7 +12,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 @Configuration
 @EnableWebMvc
-@ComponentScan(basePackages = { "web.controller", "web.service", "web.model" })
+@ComponentScan(basePackages = { "web.controller", "web.service", "web.dao" })
 public class WebConfig implements WebMvcConfigurer {
 
     public WebConfig() {
@@ -20,7 +20,6 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Bean
     public ServletContextTemplateResolver templateResolver(ServletContext servletContext) {
-        // Use the constructor that takes ServletContext
         ServletContextTemplateResolver resolver = new ServletContextTemplateResolver(servletContext);
         resolver.setPrefix("/WEB-INF/pages/");
         resolver.setSuffix(".html");
@@ -41,6 +40,7 @@ public class WebConfig implements WebMvcConfigurer {
         ThymeleafViewResolver vr = new ThymeleafViewResolver();
         vr.setTemplateEngine(templateEngine);
         vr.setOrder(1);
+        vr.setCharacterEncoding("UTF-8");
         return vr;
     }
 }
